@@ -1,19 +1,23 @@
-cmake_minimum_required(VERSION 3.2 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.16...3.31)
+project(Tutorial LANGUAGES CXX)
 
-project(Tutorial)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
 
 find_package(Geant4 REQUIRED ui_all vis_all)
 
-include(${Geant4_USE_FILE})
+include(FetchContent)
+FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz)
+FetchContent_MakeAvailable(json)
 
-include_directories(${PROJECT_SOURCE_DIR}/include)
-
-file(GLOB sources ${PROJECT_SOURCE_DIR}/src/*.cc)
-
-file(GLOB MACRO_FILES "macros/*.mac")
-file(COPY ${MACRO_FILES} DESTINATION ${CMAKE_BINARY_DIR}/)
-
+file(GLOB sources CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/src/*.cc)
 add_executable(sim sim.cc ${sources})
-target_link_libraries(sim ${Geant4_LIBRARIES})
+target_include_directories(sim PRIVATE ${PROJECT_SOURCE_DIR}/include)
+target_link_libraries(sim PRIVATE ${Geant4_LIBRARIES} nlohmann_json::nlohmann_json)
 
-add_custom_target(Tutorial DEPENDS sim)
+file(GLOB macros CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/macros/*.mac)
+foreach(m ${macros})
+  get_filename_component(name ${m} NAME)
+  configure_file(${m} ${PROJECT_BINARY_DIR}/${name} COPYONLY)
+endforeach()
