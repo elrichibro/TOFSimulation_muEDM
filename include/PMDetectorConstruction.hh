@@ -35,7 +35,8 @@ class PMDetectorConstruction : public G4VUserDetectorConstruction {
     
     private:
         // Logic volume of the SiPM
-        G4LogicalVolume* logicSiPM;
+        //G4LogicalVolume* logicSiPM;
+        
         // Logic volume of the TOF scintillator
         G4LogicalVolume* logicScintillator;
 

@@ -5,8 +5,9 @@
 #include "G4VModularPhysicsList.hh"
 
 // Additional physics packets
-#include "G4EmStandardPhysics.hh"
+#include "G4EmStandardPhysics_option4.hh"
 #include "G4DecayPhysics.hh"
+#include "G4OpticalPhysics.hh"
 
 class PMPhysicsList : public G4VModularPhysicsList {
     public:
