@@ -1,11 +1,24 @@
 #include "PMPhysicsList.hh"
 
 PMPhysicsList::PMPhysicsList() {
-    // EM Physics
-    RegisterPhysics(new G4EmStandardPhysics());
+    
+    // ----------
+    // EM PHYSICS
+    // ----------
+    
+    RegisterPhysics(new G4EmStandardPhysics_option4());
+    
+    // -------------
+    // DECAY PHYSICS
+    // -------------
 
-    // Decay physics
     RegisterPhysics(new G4DecayPhysics());
+    
+    // ---------------
+    // OPTICAL PHYSICS
+    // ---------------
+    
+    RegisterPhysics(new G4OpticalPhysics());
 }
 
 PMPhysicsList::~PMPhysicsList() {}
