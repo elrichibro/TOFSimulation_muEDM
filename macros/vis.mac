@@ -1,24 +1,15 @@
+/control/cout/ignoreThreadsExcept 0
 /run/initialize
-/run/verbose 0
 
-#/vis/disable
 /vis/open OGL 600x600-0+0
-
-/vis/viewer/set/viewpointVector -1 1 -1
-/vis/viewer/set/autoRefresh true
-
+/vis/viewer/set/autoRefresh false
 /vis/drawVolume
-
+/vis/viewer/set/viewpointVector -1 1 -1
+/vis/scene/add/axes 0 0 0 1 cm
 /vis/scene/add/trajectories smooth
 /vis/scene/endOfEventAction accumulate
-#/vis/scene/add/scale 10 cm
-#/vis/scene/add/axes
 /vis/scene/add/eventID
+/vis/viewer/set/autoRefresh true
 
-/tracking/storeTrajectory 0
-/tracking/verbose 0
-
-/event/verbose 0
-
-
-
+/tracking/verbose 1
+/run/beamOn 1
