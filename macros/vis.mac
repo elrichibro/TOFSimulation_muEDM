@@ -4,12 +4,20 @@
 /vis/open OGL 600x600-0+0
 /vis/viewer/set/autoRefresh false
 /vis/drawVolume
-/vis/viewer/set/viewpointVector -1 1 -1
-/vis/scene/add/axes 0 0 0 1 cm
+/vis/viewer/set/style wireframe
+
+/vis/viewer/set/viewpointVector 0 1 0.3
+/vis/viewer/zoom 8
+/vis/scene/add/axes 0 0 0 5 mm
+
 /vis/scene/add/trajectories smooth
+/vis/modeling/trajectories/create/drawByParticleID
+/vis/modeling/trajectories/drawByParticleID-0/set opticalphoton green
+/vis/modeling/trajectories/drawByParticleID-0/set mu+ red
+/vis/modeling/trajectories/drawByParticleID-0/set e- blue
+
 /vis/scene/endOfEventAction accumulate
 /vis/scene/add/eventID
 /vis/viewer/set/autoRefresh true
 
-/tracking/verbose 1
 /run/beamOn 1
