@@ -6,31 +6,19 @@
 #include "G4ThreeVector.hh"
 #include "PMPrimaryGenerator.hh"
 
-
 class PMRunAction;
 
-class PMEventAction : public G4UserEventAction
-{
-public:
-    PMEventAction(PMRunAction*);
-    virtual ~PMEventAction();
+class PMEventAction : public G4UserEventAction {
+    public:
+        PMEventAction();
+        virtual ~PMEventAction();
 
-    virtual void BeginOfEventAction(const G4Event*) override;
-    virtual void EndOfEventAction(const G4Event*) override;
+        virtual void BeginOfEventAction(const G4Event*) override;
+        virtual void EndOfEventAction(const G4Event*) override;
 
-    PMEventAction(PMPrimaryGenerator* primaryGen);
+        void Add_edep(G4double value) {edep += value;};
 
-    G4int GetEventID() const { return fEventID; }
-    G4double GetPrimaryEnergy() const { return fPrimaryEnergy; }
-    G4double GetTheta() const { return fTheta; }
-    G4double GetPhi()   const { return fPhi; }
-
-private:
-    G4int    fEventID;
-    G4double fPrimaryEnergy;
-    G4double fTheta;
-    G4double fPhi;
-
-    const PMPrimaryGenerator* fPrimaryGenerator;
+    private:
+        G4double edep = 0.;
 };
 #endif // PMEVENTACTION_HH

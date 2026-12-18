@@ -20,7 +20,7 @@
 #include "G4SDManager.hh"
 
 // Program class
-#include "PMSensitiveDetector.hh"
+//#include "PMSensitiveDetector.hh"
 
 // Definition and Inheritance from G4VUserDetectorConstruction
 class PMDetectorConstruction : public G4VUserDetectorConstruction {
