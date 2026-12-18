@@ -18,7 +18,7 @@ int main(int argc, char** argv) {
     }
 
     G4RunManager* runManager = G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default);
-    runManager->SetNumberOfThreads(4);
+    runManager->SetNumberOfThreads(7);
 
     G4Random::setTheSeed(12345);
     
