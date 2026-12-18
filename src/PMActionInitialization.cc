@@ -1,4 +1,5 @@
 #include "PMActionInitialization.hh"
+#include "PMSteppingAction.hh"  
 
 PMActionInitialization::PMActionInitialization()
 {}
@@ -18,8 +19,9 @@ void PMActionInitialization::Build() const {
     PMRunAction* runAction = new PMRunAction();
     SetUserAction(runAction);
 
-    PMEventAction* eventAction = new PMEventAction(generator);
+    PMEventAction* eventAction = new PMEventAction();
     SetUserAction(eventAction);
 
+    SetUserAction(new PMSteppingAction(eventAction));
     SetUserAction(new PMTrackingAction());
 }

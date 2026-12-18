@@ -80,10 +80,10 @@ G4VPhysicalVolume* PMDetectorConstruction::Construct() {
     G4double SiPM_ySize = 0.65 * mm;
     G4double SiPM_zSize = 25.0 * um;
     */
-
+   
     G4Box* solidScintillator = new G4Box("solidScintillator", Scintillator_xSize, Scintillator_ySize, Scintillator_zSize);
     logicScintillator = new G4LogicalVolume(solidScintillator, scintMat, "logicScintillator");
-    G4VPhysicalVolume* physScintillator = new G4PVPlacement(0, G4ThreeVector(0., 0., 0.), logicScintillator, "physScintillator", logicWorld, false, 1, true);
+    G4VPhysicalVolume* physScintillator = new G4PVPlacement(0, G4ThreeVector(0., 0., 0.), logicScintillator, "physScintillator", logicWorld, false, 1, checkOverlaps);
 
     /*
     G4Box* solidSiPM = new G4Box("solidSiPM", SiPM_xSize, SiPM_ySize, SiPM_zSize);
@@ -96,11 +96,12 @@ G4VPhysicalVolume* PMDetectorConstruction::Construct() {
 }
 
 void PMDetectorConstruction::ConstructSDandField() {
-
+    /*
     PMSensitiveDetector *sensDet = new PMSensitiveDetector("SensitveDetector");
     
-    //logicScintillator->SetSensitiveDetector(sensDet);
-    //logicSiPM->SetSensitiveDetector(sensDet);
+    logicScintillator->SetSensitiveDetector(sensDet);
+    logicSiPM->SetSensitiveDetector(sensDet);
 
     G4SDManager::GetSDMpointer()->AddNewDetector(sensDet);
+    */
 }

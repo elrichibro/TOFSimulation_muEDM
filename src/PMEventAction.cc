@@ -7,10 +7,16 @@
 #include "G4Run.hh"
 
 
-PMEventAction::PMEventAction(PMPrimaryGenerator* primaryGen): fPrimaryGenerator(primaryGen), fEventID(0), fPrimaryEnergy(0.), fTheta(0.), fPhi(0.) {}
+PMEventAction::PMEventAction() {}
 
 PMEventAction::~PMEventAction() {}
 
-void PMEventAction::BeginOfEventAction(const G4Event* evt) {}
+void PMEventAction::BeginOfEventAction(const G4Event*) {
+    edep = 0.;
+}
 
-void PMEventAction::EndOfEventAction(const G4Event*) {}
+void PMEventAction::EndOfEventAction(const G4Event*) {
+    G4AnalysisManager *analysisManager = G4AnalysisManager::Instance();
+
+    analysisManager->FillH1(0, edep);
+}
