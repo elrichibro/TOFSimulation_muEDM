@@ -8,7 +8,7 @@
 #include <ctime>
 #include <random>
 
-PMPrimaryGenerator::PMPrimaryGenerator() {
+PMPrimaryGenerator::PMPrimaryGenerator(const particle_cfg& particle) : fParticle_cfg(particle) {
     fParticleGun = new G4ParticleGun(1);
 
     // ----------
@@ -16,15 +16,15 @@ PMPrimaryGenerator::PMPrimaryGenerator() {
     // ----------
 
     G4ParticleTable* particleTable = G4ParticleTable::GetParticleTable();
-    G4ParticleDefinition* particle = particleTable->FindParticle("mu+");
-    fParticleGun->SetParticleDefinition(particle);
+    G4ParticleDefinition* particle_def = particleTable->FindParticle(fParticle_cfg.particle);
+    fParticleGun->SetParticleDefinition(particle_def);
 
     // --------
     // MOMENTUM
     // --------
 
     //G4double Mom_rand = (2.*MeV * G4UniformRand())) + 27.0*MeV;
-    fParticleGun->SetParticleMomentum(28.*MeV);
+    fParticleGun->SetParticleMomentum(fParticle_cfg.momentum*MeV);
 
     /*
     G4double mom_x = sin(theta) * cos(phi);
@@ -36,13 +36,15 @@ PMPrimaryGenerator::PMPrimaryGenerator() {
     // MOMENTUM DIRECTION
     // ------------------
 
-    fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0, 0, -1));
+    G4ThreeVector mom_direction = {fParticle_cfg.mom_direction[0], fParticle_cfg.mom_direction[1], fParticle_cfg.mom_direction[2]};
+    fParticleGun->SetParticleMomentumDirection(mom_direction);
 
     // -----------------
     // PARTICLE POSITION
     // -----------------
 
-    fParticleGun->SetParticlePosition(G4ThreeVector(0.0, 0.0, 26*um));
+    G4ThreeVector gun_position = {fParticle_cfg.gun_position[0], fParticle_cfg.gun_position[1], fParticle_cfg.gun_position[2]};
+    fParticleGun->SetParticlePosition(gun_position);
 }
 
 PMPrimaryGenerator::~PMPrimaryGenerator() {
