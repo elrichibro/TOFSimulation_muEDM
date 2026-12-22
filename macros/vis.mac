@@ -1,5 +1,4 @@
 /control/cout/ignoreThreadsExcept 0
-/run/initialize
 
 /vis/open OGL 600x600-0+0
 /vis/viewer/set/autoRefresh false

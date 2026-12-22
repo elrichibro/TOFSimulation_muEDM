@@ -3,15 +3,15 @@
 
 #include "G4VUserActionInitialization.hh"
 
-#include "PMPrimaryGenerator.hh"
-#include "PMRunAction.hh"
-#include "PMEventAction.hh"
-#include "PMTrackingAction.hh"
+#include "Configure.hh"
 
 
 class PMActionInitialization : public G4VUserActionInitialization {
+    private:
+        const config_cfg& fConfig_cfg;
+        
     public:
-        PMActionInitialization();
+        PMActionInitialization(const config_cfg& cfg);
         ~PMActionInitialization();
 
         virtual void BuildForMaster() const;
