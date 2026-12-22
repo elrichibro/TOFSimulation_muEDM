@@ -19,20 +19,13 @@
 #include "G4Color.hh"
 #include "G4SDManager.hh"
 
+#include "Configure.hh"
+
 // Program class
 //#include "PMSensitiveDetector.hh"
 
 // Definition and Inheritance from G4VUserDetectorConstruction
 class PMDetectorConstruction : public G4VUserDetectorConstruction {
-    public:
-        // Constructor
-        PMDetectorConstruction();
-        // Destructor
-        virtual ~PMDetectorConstruction();
-
-        // Method -> returns a pointer of type G4VPhysicalVolume 
-        virtual G4VPhysicalVolume* Construct();
-    
     private:
         // Logic volume of the SiPM
         //G4LogicalVolume* logicSiPM;
@@ -42,6 +35,17 @@ class PMDetectorConstruction : public G4VUserDetectorConstruction {
 
         // Fundamental method
         virtual void ConstructSDandField();
+
+        const detector_cfg fDetector_cfg;
+    
+    public:
+        // Constructor
+        PMDetectorConstruction(const detector_cfg& detector);
+        // Destructor
+        virtual ~PMDetectorConstruction();
+
+        // Method -> returns a pointer of type G4VPhysicalVolume 
+        virtual G4VPhysicalVolume* Construct();    
 };
 
 #endif

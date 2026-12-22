@@ -6,19 +6,25 @@
 #include "G4ThreeVector.hh"
 #include "PMPrimaryGenerator.hh"
 
-class PMRunAction;
+#include "PMRunAction.hh"
 
 class PMEventAction : public G4UserEventAction {
+    private:
+        G4double edep = 0.;
+
+        photon_stats fStats;
+        
+        PMRunAction* fRun_action = nullptr;
+        
     public:
-        PMEventAction();
+        PMEventAction(PMRunAction* runAction);
         virtual ~PMEventAction();
 
         virtual void BeginOfEventAction(const G4Event*) override;
         virtual void EndOfEventAction(const G4Event*) override;
 
         void Add_edep(G4double value) {edep += value;};
-
-    private:
-        G4double edep = 0.;
+        
+        photon_stats& Get_stats() {return fStats;};
 };
 #endif // PMEVENTACTION_HH

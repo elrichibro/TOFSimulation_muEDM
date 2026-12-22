@@ -13,18 +13,22 @@
 // Usefull for units
 #include "G4SystemOfUnits.hh"
 
+#include "Configure.hh"
+
 class PMPrimaryGenerator : public G4VUserPrimaryGeneratorAction {
+    private:
+        G4ParticleGun *fParticleGun;
+        const particle_cfg& fParticle_cfg;
     public:
         // Construcor
-        PMPrimaryGenerator();
+        PMPrimaryGenerator(const particle_cfg& particle);
         // Destructor
         ~PMPrimaryGenerator();
 
         // Main method of the class
         virtual void GeneratePrimaries(G4Event *);
 
-    private:
-        G4ParticleGun *fParticleGun;
+
 };
 
 #endif
