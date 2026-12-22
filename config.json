@@ -1,0 +1,48 @@
+{
+  "general": {
+    "operation_mode": "photon_map",
+    "verbose": 1,
+    "visualization": false
+  },
+
+  "run": {
+    "threads": 7,
+    "seed": 0,
+    "n_events": 1000
+  },
+  
+  "detector": {
+    
+    "geometry": {
+      "world_size": [100, 100, 100],
+      "world_pos": [0, 0, 0],
+      "scint_size": [20, 20, 0.05],
+      "scint_pos": [0, 0, 0]
+    },
+    
+    "optics": {
+      "light_yield": 10000,
+      "rindex": 1.58,
+      "decay": 2.4,
+      "abs_length": 2500,
+      "birks": 0.126,
+      "sigma_alpha": 0.0
+    }
+  },
+  
+  "particle_gun": {
+    "particle": "mu+",
+    "gun_position": [0, 0, 0.026],
+    "momentum": 28.0,
+    "mom_direction": [0, 0, -1]
+  },
+  
+  "operation": {
+    
+    "photon_map": {
+      "output": "photon_map",
+      "max_bounces": 500,
+      "bins": 200
+    }
+  }
+}
