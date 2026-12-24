@@ -1,4 +1,5 @@
 #include "PMPhysicsList.hh"
+#include "G4OpticalParameters.hh"
 
 PMPhysicsList::PMPhysicsList() {
     
@@ -19,6 +20,8 @@ PMPhysicsList::PMPhysicsList() {
     // ---------------
     
     RegisterPhysics(new G4OpticalPhysics());
+    G4OpticalParameters::Instance()->SetScintFiniteRiseTime(true);
+
 }
 
 PMPhysicsList::~PMPhysicsList() {}
