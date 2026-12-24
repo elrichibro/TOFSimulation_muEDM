@@ -25,7 +25,11 @@ void PMActionInitialization::Build() const {
     PMEventAction* eventAction = new PMEventAction(runAction);
     SetUserAction(eventAction);
 
-    SetUserAction(new PMSteppingAction(eventAction, fConfig_cfg));
+    if(fConfig_cfg.general.mode == operation_mode_t::photon_map_base) {
+        SetUserAction(new PMPhotonMapSteppingAction(eventAction, fConfig_cfg));
+    } else if (fConfig_cfg.general.mode == operation_mode_t::photon_map_LightGuide) {
+        SetUserAction(new PMPhotonMapLightGuideSteppingAction(eventAction, fConfig_cfg));
+    }
 
     SetUserAction(new PMTrackingAction());
 }
