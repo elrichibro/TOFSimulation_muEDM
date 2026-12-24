@@ -77,13 +77,16 @@ int main(int argc, char** argv) {
         Verbose_config(cfg);
     }
 
-    // ----------
-    // SIMULATION
-    // ----------
+    // ---------------
+    // SIMULATION BODY
+    // ---------------
 
     G4UIExecutive* ui = nullptr;
     if (visualize) {
         ui = new G4UIExecutive(argc, argv);
+
+        cfg.detector.scintillator.light_yield = 1000;
+        G4cout << "WARNING: visualization mode, light_yield forced to 100 ph/MeV" << G4endl;
     }
 
     G4RunManager* runManager = G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default);
@@ -92,24 +95,24 @@ int main(int argc, char** argv) {
     G4Random::setTheSeed(seed);
     G4cout << "Seed: " << seed << G4endl;
 
-    runManager->SetUserInitialization(new PMDetectorConstruction(cfg.detector));
+    runManager->SetUserInitialization(new PMDetectorConstruction(cfg));
     runManager->SetUserInitialization(new PMPhysicsList());
     runManager->SetUserInitialization(new PMActionInitialization(cfg));
 
     runManager->Initialize();
 
     G4VisManager* visManager = nullptr;
+    G4UImanager* UImanager = G4UImanager::GetUIpointer();
 
     if (ui) {
         visManager = new G4VisExecutive();
         visManager->Initialize();
 
-        G4UImanager* UImanager = G4UImanager::GetUIpointer();
         UImanager->ApplyCommand("/control/execute vis.mac");
         ui->SessionStart();
         delete ui;
     } else {
-        runManager->SetPrintProgress(100);
+        UImanager->ApplyCommand("/run/printProgress 100");
         runManager->BeamOn(cfg.run.n_events);
     }
 
