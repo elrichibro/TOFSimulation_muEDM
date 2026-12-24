@@ -8,10 +8,17 @@
 // General Configuration struct
 // ----------------------------
 
+enum class operation_mode_t {
+    photon_map_base,
+    photon_map_LightGuide,
+    SiPM
+};
+
 /// @brief Stores general setup status
 struct general_cfg {
     /// @brief Program operation mode
     std::string operation_mode = "";
+    operation_mode_t mode = operation_mode_t::photon_map_base;
     /// @brief General verbose flag
     int verbose = 0;
     /// @brief General visualization flag
@@ -32,36 +39,66 @@ struct run_cfg {
 // Detector
 // --------
 
-struct geometry_cfg {
-    std::vector<double> world_size;
-    std::vector<double> world_pos;
-    std::vector<double> scint_size;
-    std::vector<double> scint_pos;
+struct world_cfg {
+    std::vector<double> size;
 };
 
-struct optics_cfg {
+struct scintillator_cfg {
+    std::vector<double> size;
+    std::vector<double> pos;
     int light_yield = 100;
     double rindex = 1;
+    double rise = 0;
     double decay = 1;
     double abs_length = 100;
     double birks = 0.1;
     double sigma_alpha = 0;
 };
 
+struct glue_cfg {
+    double rindex = 1;
+    double thickness = 0.1;
+};
+
+struct light_guide_cfg {
+    double overlap = 0; 
+    double gap = 0;
+    double wall = 0;
+    double height = 0;
+    double border = 0;
+    double rindex = 0;
+    double abs_length = 0;
+    double sigma_alpha = 0;
+};
+
 struct detector_cfg {
-    geometry_cfg geometry;
-    optics_cfg optics;
+    world_cfg world;
+    scintillator_cfg scintillator;
+    glue_cfg glue;
+    light_guide_cfg light_guide;
 };
 
 // ------------
 // Particle gun
 // ------------
 
+struct gun_cfg {
+    std::vector<double> gun_position;
+    double sigma_x = 0;
+    double sigma_y = 0;
+};
+
+struct momentum_cfg {
+    double central_val = 0;
+    double sigma_mom = 0;
+    std::vector<double> mom_direction;
+    double sigma_theta = 1;
+};
+
 struct particle_cfg {
     std::string particle = "";
-    std::vector<double> gun_position;
-    double momentum = 0;
-    std::vector<double> mom_direction;
+    gun_cfg gun;
+    momentum_cfg momentum;
 };
 
 // ---------------
@@ -69,6 +106,7 @@ struct particle_cfg {
 // ---------------
 
 struct photon_map_cfg {
+    bool first_hit = false;
     std::string output = "";
     int max_bounces = 0;
     int bins = 0;
