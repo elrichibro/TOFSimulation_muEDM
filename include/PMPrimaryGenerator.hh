@@ -18,7 +18,16 @@
 class PMPrimaryGenerator : public G4VUserPrimaryGeneratorAction {
     private:
         G4ParticleGun *fParticleGun;
-        const particle_cfg& fParticle_cfg;
+
+        G4ThreeVector fPosition;
+        G4double fSigma_x;
+        G4double fSigma_y;
+
+        G4double fMomentum;
+        G4double fSigma_mom;
+
+        G4ThreeVector fDirection;
+        G4double fSigma_theta;
     public:
         // Construcor
         PMPrimaryGenerator(const particle_cfg& particle);
@@ -27,7 +36,6 @@ class PMPrimaryGenerator : public G4VUserPrimaryGeneratorAction {
 
         // Main method of the class
         virtual void GeneratePrimaries(G4Event *);
-
 
 };
 

@@ -32,18 +32,21 @@ class PMDetectorConstruction : public G4VUserDetectorConstruction {
         
         // Logic volume of the TOF scintillator
         G4LogicalVolume* logicScintillator;
+        G4LogicalVolume* logicGlue;
+        G4LogicalVolume* logicLightGuide;
 
         // Fundamental method
         virtual void ConstructSDandField();
 
-        const detector_cfg fDetector_cfg;
+        const config_cfg& fConfig_cfg;
     
     public:
         // Constructor
-        PMDetectorConstruction(const detector_cfg& detector);
+        PMDetectorConstruction(const config_cfg& cfg);
         // Destructor
         virtual ~PMDetectorConstruction();
 
+        void ConstructLightGuide(G4LogicalVolume* logicWorld, G4VPhysicalVolume* physWorld, const std::vector<G4double>& energy);
         // Method -> returns a pointer of type G4VPhysicalVolume 
         virtual G4VPhysicalVolume* Construct();    
 };

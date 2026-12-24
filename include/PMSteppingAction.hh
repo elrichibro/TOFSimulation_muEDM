@@ -12,28 +12,49 @@ class PMEventAction;
 
 class PMSteppingAction : public G4UserSteppingAction{
     private:
-        G4int reflexion_counter = 0;
-        G4int photon_counter = 0;
 
-        G4double half_x = -1.;
-        G4double half_y = -1.;
-        G4double half_z = -1.;
+    protected:
+        PMEventAction* fEvent_action = nullptr;
+        const config_cfg& fConfig_cfg;
 
-        G4VPhysicalVolume* detector_volume = nullptr;
+        G4ThreeVector scint_pos;
+
+        G4double scint_half_x = -1.;
+        G4double scint_half_y = -1.;
+        G4double scint_half_z = -1.;
+
+        G4bool fFirst_hit = false;
+        
         G4VPhysicalVolume* world_volume = nullptr;
+        G4VPhysicalVolume* scint_volume = nullptr;
+        G4VPhysicalVolume* glue_volume = nullptr;
+        G4VPhysicalVolume* lightguide_volume = nullptr;
+
 
         G4OpBoundaryProcess* boundary = nullptr;
+        G4VProcess* absorption = nullptr;
 
-        PMEventAction* fEvent_action = nullptr;
-
-        const config_cfg& fConfig_cfg;
+        G4bool CommonStep(const G4Step* step);
 
     public:
         PMSteppingAction(PMEventAction* eventAction, const config_cfg& cfg);
         ~PMSteppingAction();
+};
 
-        virtual void UserSteppingAction(const G4Step* step);
 
+
+class PMPhotonMapSteppingAction : public PMSteppingAction {
+    private:
+        G4int reflexion_counter = 0;
+
+
+    public:
+        PMPhotonMapSteppingAction(PMEventAction* eventAction, const config_cfg& cfg);
+        ~PMPhotonMapSteppingAction();
+
+        void UserSteppingAction(const G4Step* step) override;
+
+        /*
         G4int Get_reflexion_counter() {return reflexion_counter;};
         void Set_reflexion_counter(G4int value) {reflexion_counter = value;};
 
@@ -57,6 +78,21 @@ class PMSteppingAction : public G4UserSteppingAction{
 
         G4OpBoundaryProcess* Get_boundary() {return boundary;};
         void Set_boundary(G4OpBoundaryProcess* value) {boundary = value;};
+        */
+
+};
+
+
+class PMPhotonMapLightGuideSteppingAction : public PMSteppingAction {
+    private:
+        G4int reflexion_counter = 0;
+        G4double x_offset = 0, y_offset = 0, z_offset;
+
+    public:
+        PMPhotonMapLightGuideSteppingAction(PMEventAction* eventAction, const config_cfg& cfg);
+        ~PMPhotonMapLightGuideSteppingAction();
+
+        void UserSteppingAction(const G4Step* step) override;
 };
 
 #endif
