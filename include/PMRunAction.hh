@@ -27,6 +27,8 @@ struct photon_stats {
 
     G4int killed_max_bounces = 0;
     G4int absorbed = 0;
+
+    G4int exit_other = 0;
 };
 
 class PMRunAction : public G4UserRunAction {
@@ -45,6 +47,9 @@ class PMRunAction : public G4UserRunAction {
 
         G4Accumulable<G4int> fKilled_max_bounces = 0;
         G4Accumulable<G4int> fAbsorbed = 0;
+
+        G4Accumulable<G4int> fExitOther = 0;
+
 
     public:
         PMRunAction(const config_cfg& cfg);
